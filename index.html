@@ -13,7 +13,6 @@
   </style>
 </head>
 <body>
-  <!-- Header / Hero Section -->
   <header class="bg-white border-b border-gray-100 sticky top-0 z-40 shadow-sm">
     <div class="max-w-7xl mx-auto px-4 py-4 flex flex-col md:flex-row justify-between items-center gap-4">
       <div class="text-center md:text-left">
@@ -34,27 +33,22 @@
     </div>
   </header>
 
-  <!-- Main Catalog Content -->
   <main class="max-w-7xl mx-auto px-4 py-8">
     <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8 bg-emerald-50 p-4 rounded-xl border border-emerald-100">
       <div>
         <h2 class="text-lg font-bold text-emerald-900">Official Product Price Catalog</h2>
-        <p class="text-sm text-emerald-700">All products are vacuum-sealed, authentic Halal certified, and packed under strict cold chain standards.</p>
+        <p class="text-sm text-emerald-700">All products are vacuum-sealed, Halal certified, and packed under cold chain standards.</p>
       </div>
       <div class="flex flex-wrap gap-2">
-        <button onclick="filterCategory('all')" class="cat-btn px-4 py-2 rounded-lg bg-emerald-700 text-white text-sm font-semibold transition">All Items</button>
-        <button onclick="filterCategory('beef')" class="cat-btn px-4 py-2 rounded-lg bg-white border border-gray-200 text-gray-700 text-sm font-semibold hover:bg-emerald-50 transition">Beef</button>
-        <button onclick="filterCategory('mutton')" class="cat-btn px-4 py-2 rounded-lg bg-white border border-gray-200 text-gray-700 text-sm font-semibold hover:bg-emerald-50 transition">Mutton & Lamb</button>
+        <button onclick="filterCategory('all', this)" class="cat-btn px-4 py-2 rounded-lg bg-emerald-700 text-white text-sm font-semibold transition">All Items</button>
+        <button onclick="filterCategory('beef', this)" class="cat-btn px-4 py-2 rounded-lg bg-white border border-gray-200 text-gray-700 text-sm font-semibold hover:bg-emerald-50 transition">Beef</button>
+        <button onclick="filterCategory('mutton', this)" class="cat-btn px-4 py-2 rounded-lg bg-white border border-gray-200 text-gray-700 text-sm font-semibold hover:bg-emerald-50 transition">Mutton & Lamb</button>
       </div>
     </div>
 
-    <!-- Products Grid -->
-    <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-      <!-- Generated via JS below -->
-    </div>
+    <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6"></div>
   </main>
 
-  <!-- Floating Inquiry Drawer -->
   <div id="inquiry-drawer" class="fixed inset-y-0 right-0 w-full max-w-md bg-white shadow-2xl z-50 transform translate-x-full transition-transform duration-300 flex flex-col">
     <div class="p-4 bg-emerald-900 text-white flex justify-between items-center">
       <h3 class="font-bold luxury-title text-lg">Your Inquiry List</h3>
@@ -72,72 +66,114 @@
   </div>
 
   <script>
-    // Product List from Price List + Uploaded & Generated Images
+    const PLACEHOLDER_IMG = "data:image/svg+xml;utf8," + encodeURIComponent(
+      '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400"><rect width="400" height="400" fill="#f8fafc"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#64748b" font-family="sans-serif" font-size="16">Add Wix Media URL</text></svg>'
+    );
+
+    // Note: Links below use the exact URLs you shared. If any Wix link returns 404, re-copy its media ID from Wix Media Manager.
     const PRODUCTS = [
-      { id: "beef-bone", name: "Beef with Bone", category: "beef", price: "$115/catty", vary: true, image: "9293988108050551812.jpg" },
-      { id: "beef-boneless", name: "Boneless Beef Cuts / Cubes", category: "beef", price: "$120/catty", vary: false, image: "ff27aa286546.jpg" },
-      { id: "beef-keema", name: "Beef Keema (Beef Tenderloin Mince)", category: "beef", price: "$120/catty", vary: false, image: "0xjpgx13016b.jpg" },
-      { id: "beef-keema-fat", name: "Beef Keema with Fat", category: "beef", price: "$115/catty", vary: false, image: "e729f9c3.jpg" },
-      { id: "beef-tenderloin", name: "Beef Tenderloin", category: "beef", price: "$160/catty", vary: false, image: "8228d3-2-draft.jpg" },
-      { id: "beef-marbled", name: "Beef Marbled Steak", category: "beef", price: "$180/catty", vary: true, image: "16917839894822707633.jpg" },
-      { id: "beef-fillet", name: "Filet Mignon Steak", category: "beef", price: "$180/catty", vary: true, image: "ExN7qYYk0FIvqWXd.jpg" },
-      { id: "beef-london", name: "London Broil", category: "beef", price: "$150/catty", vary: true, image: "e7c841-4-extra.jpg" },
-      { id: "beef-chuck", name: "Chuck Steak", category: "beef", price: "$150/catty", vary: true, image: "id-1f34-7-image.jpg" },
-      { id: "beef-soup-bones", name: "Beef Soup Bones (Leg)", category: "beef", price: "$30/~900g", vary: true, image: "M32QF4Kyk8.jpg" },
-      { id: "beef-kidney", name: "Beef Kidney", category: "beef", price: "$250/1.71kg", vary: true, image: "eDmxS6iOGW.jpg" },
-      { id: "beef-tail", name: "Beef Tail", category: "beef", price: "$500/1.85kg", vary: true, image: "6xjpgx1387e5.jpg" },
-      { id: "beef-mince", name: "Beef Minced", category: "beef", price: "$120/catty", vary: false, image: "3xjpgx02153a.jpg" },
-      { id: "mutton-neck", name: "Mutton Neck", category: "mutton", price: "$150/catty", vary: false, image: "182e60-4-new_version.jpg" },
-      { id: "mutton-back", name: "Mutton Back", category: "mutton", price: "$150/catty", vary: false, image: "report_ee5f1c_original.jpg" },
-      { id: "mutton-chops", name: "Mutton Chops", category: "mutton", price: "$160/catty", vary: false, image: "727a2fb19c17.jpg" },
-      { id: "mutton-shoulder", name: "Mutton Shoulder", category: "mutton", price: "$150/catty", vary: false, image: "6406043603402996375.jpg" },
-      { id: "mutton-raan", name: "Mutton Raan (Leg)", category: "mutton", price: "$150/catty", vary: true, image: "1716069476175247765.jpg" },
-      { id: "mutton-mixed", name: "Mutton Mixed Cuts", category: "mutton", price: "$140/catty", vary: false, image: "551e7f-5-ready_to_use.jpg" },
-      { id: "mutton-whole", name: "Whole Mutton (4 Pieces)", category: "mutton", price: "$130/catty", vary: true, image: "resource_87e66a_backup.jpg" }
+      { id: "beef-bone", name: "Beef with Bone", category: "beef", price: "$115/catty", vary: true, images: ["https://static.wixstatic.com/media/72b74a_8a22d807f5774026acae841a3e64fb2a~mv2.jpeg"] },
+      { id: "beef-boneless", name: "Boneless Beef Cuts / Cubes", category: "beef", price: "$120/catty", vary: false, images: ["https://static.wixstatic.com/media/72b74a_723f3233f004431b8d65b4f649b4ea74~mv2.jpg"] },
+      { id: "beef-keema", name: "Beef Keema", category: "beef", price: "$120/catty", vary: false, images: ["TODO_WIX_MEDIA_URL"] },
+      { id: "beef-keema-fat", name: "Beef Keema with Fat", category: "beef", price: "$115/catty", vary: false, images: ["https://static.wixstatic.com/media/72b74a_287148fec6fe4a9bb3e9723f9b3903eb~mv2.jpeg"] },
+      { id: "beef-tenderloin", name: "Beef Tenderloin", category: "beef", price: "$160/catty", vary: false, images: ["https://static.wixstatic.com/media/72b74a_2d52d7ee69ab4960838b995cc1ea5cd5~mv2.jpeg"] },
+      { id: "beef-marbled", name: "Beef Marbled Steak", category: "beef", price: "$180/catty", vary: true, images: ["TODO_WIX_MEDIA_URL_1", "TODO_WIX_MEDIA_URL_2"] },
+      { id: "beef-fillet", name: "Filet Mignon Steak", category: "beef", price: "$180/catty", vary: true, images: ["https://static.wixstatic.com/media/72b74a4ad0dbf751ea40f4b041190d38eb2f4f~mv2.jpg"] },
+      { id: "beef-london", name: "London Broil", category: "beef", price: "$150/catty", vary: true, images: ["https://static.wixstatic.com/media/72b74a_1928de0ff47a4d4ba3872df8c0555612~mv2.jpeg"] },
+      { id: "beef-chuck", name: "Chuck Steak", category: "beef", price: "$150/catty", vary: true, images: ["https://static.wixstatic.com/media/72b74acac706fd442342efb2ba4ca78e4ce11a~mv2.jpeg"] },
+      { id: "beef-soup-bones", name: "Beef Soup Bones (Leg)", category: "beef", price: "$30/~900g", vary: true, images: ["https://static.wixstatic.com/media/72b74a_8bf422f0ffe34f3c8f3e54c1b55b2370~mv2.jpeg"] },
+      { id: "beef-kidney", name: "Beef Kidney", category: "beef", price: "$250/1.71kg", vary: true, images: ["https://static.wixstatic.com/media/72b74a_b5eb94fb8e1d41b5a6d9736da90b80c1~mv2.jpeg"] },
+      { id: "beef-tail", name: "Beef Tail", category: "beef", price: "$500/1.85kg", vary: true, images: ["TODO_WIX_MEDIA_URL"] },
+      { id: "beef-mince", name: "Beef Minced", category: "beef", price: "$120/catty", vary: false, images: ["https://static.wixstatic.com/media/72b74a_523ac443b5f744a0a60f1bf9627f3cf3~mv2.jpeg"] },
+      { id: "mutton-neck", name: "Mutton Neck", category: "mutton", price: "$150/catty", vary: false, images: ["TODO_WIX_MEDIA_URL"] },
+      { id: "mutton-back", name: "Mutton Back", category: "mutton", price: "$150/catty", vary: false, images: ["TODO_WIX_MEDIA_URL"] },
+      { id: "mutton-chops", name: "Mutton Chops", category: "mutton", price: "$160/catty", vary: false, images: ["https://static.wixstatic.com/media/72b74a_4812419ae0f64fa28a919626429f914f~mv2.jpeg"] },
+      { id: "mutton-shoulder", name: "Mutton Shoulder", category: "mutton", price: "$150/catty", vary: false, images: ["https://static.wixstatic.com/media/72b74a_d50e4bec83ac4e8ebf5833826530cce8~mv2.jpeg"] },
+      { id: "mutton-raan", name: "Mutton Raan (Leg)", category: "mutton", price: "$150/catty", vary: true, images: ["TODO_WIX_MEDIA_URL"] },
+      { id: "mutton-mixed", name: "Mutton Mixed Cuts", category: "mutton", price: "$140/catty", vary: false, images: ["TODO_WIX_MEDIA_URL"] },
+      { id: "mutton-whole", name: "Whole Mutton (4 Pieces)", category: "mutton", price: "$130/catty", vary: true, images: ["TODO_WIX_MEDIA_URL"] }
     ];
 
+    const slideIndex = {};
+    let currentFilter = 'all';
     let cart = {};
+
+    function resolveSrc(url) {
+      return (!url || url.startsWith("TODO_")) ? PLACEHOLDER_IMG : url;
+    }
 
     function renderProducts(items) {
       const grid = document.getElementById('product-grid');
-      grid.innerHTML = items.map(p => `
-        <div class="bg-white rounded-xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-md transition duration-200 flex flex-col">
-          <div class="relative bg-white aspect-square flex items-center justify-center p-4">
-            <img src="${p.image}" alt="${p.name}" class="max-h-full max-w-full object-contain">
-            <span class="absolute top-3 left-3 bg-emerald-700 text-white text-[10px] font-bold px-2 py-1 rounded-md uppercase tracking-wider">Halal</span>
-            ${p.vary ? '<span class="absolute top-3 right-3 bg-amber-100 text-amber-800 text-[10px] font-semibold px-2 py-1 rounded-md">Varies in Weight</span>' : ''}
-          </div>
-          <div class="p-4 flex-1 flex flex-col justify-between border-t border-gray-50">
-            <div>
-              <span class="text-[10px] font-bold text-emerald-700 uppercase tracking-wider">${p.category}</span>
-              <h3 class="font-bold text-gray-900 text-base mt-1 line-clamp-1">${p.name}</h3>
-              <p class="text-emerald-800 font-extrabold text-lg mt-1">${p.price}</p>
+      grid.innerHTML = items.map(p => {
+        const idx = slideIndex[p.id] || 0;
+        const src = resolveSrc(p.images[idx % p.images.length]);
+        const hasSlides = p.images.length > 1;
+
+        return `
+          <div class="bg-white rounded-xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-md transition duration-200 flex flex-col">
+            <div class="relative bg-white aspect-square flex items-center justify-center p-4">
+              <img src="${src}" alt="${p.name}" onerror="this.src='${PLACEHOLDER_IMG}'" class="max-h-full max-w-full object-contain">
+              <span class="absolute top-3 left-3 bg-emerald-700 text-white text-[10px] font-bold px-2 py-1 rounded-md uppercase tracking-wider">Halal</span>
+              ${p.vary ? '<span class="absolute top-3 right-3 bg-amber-100 text-amber-800 text-[10px] font-semibold px-2 py-1 rounded-md">Varies in Weight</span>' : ''}
+              ${hasSlides ? `
+                <button onclick="prevSlide('${p.id}')" aria-label="Previous image" class="absolute left-2 top-1/2 -translate-y-1/2 bg-white/90 hover:bg-white text-gray-800 w-8 h-8 rounded-full shadow flex items-center justify-center">
+                  <i class="fa-solid fa-chevron-left text-xs"></i>
+                </button>
+                <button onclick="nextSlide('${p.id}')" aria-label="Next image" class="absolute right-2 top-1/2 -translate-y-1/2 bg-white/90 hover:bg-white text-gray-800 w-8 h-8 rounded-full shadow flex items-center justify-center">
+                  <i class="fa-solid fa-chevron-right text-xs"></i>
+                </button>
+                <span class="absolute bottom-2 right-3 bg-black/60 text-white text-[10px] px-2 py-0.5 rounded-full">${(idx % p.images.length) + 1}/${p.images.length}</span>
+              ` : ''}
             </div>
-            <div class="mt-4 flex gap-2">
-              <button onclick="addToCart('${p.id}')" class="flex-1 bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-semibold py-2 px-3 rounded-lg transition flex items-center justify-center gap-1.5">
-                <i class="fa-solid fa-plus"></i> Add to Inquiry
-              </button>
+            <div class="p-4 flex-1 flex flex-col justify-between border-t border-gray-50">
+              <div>
+                <span class="text-[10px] font-bold text-emerald-700 uppercase tracking-wider">${p.category}</span>
+                <h3 class="font-bold text-gray-900 text-base mt-1 line-clamp-1">${p.name}</h3>
+                <p class="text-emerald-800 font-extrabold text-lg mt-1">${p.price}</p>
+              </div>
+              <div class="mt-4 flex gap-2">
+                <button onclick="addToCart('${p.id}')" class="flex-1 bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-semibold py-2 px-3 rounded-lg transition flex items-center justify-center gap-1.5">
+                  <i class="fa-solid fa-plus"></i> Add to Inquiry
+                </button>
+              </div>
             </div>
           </div>
-        </div>
-      `).join('');
+        `;
+      }).join('');
     }
 
-    function filterCategory(cat) {
+    function prevSlide(id) {
+      const p = PRODUCTS.find(prod => prod.id === id);
+      slideIndex[id] = ((slideIndex[id] || 0) - 1 + p.images.length) % p.images.length;
+      applyFilter();
+    }
+
+    function nextSlide(id) {
+      const p = PRODUCTS.find(prod => prod.id === id);
+      slideIndex[id] = ((slideIndex[id] || 0) + 1) % p.images.length;
+      applyFilter();
+    }
+
+    function applyFilter() {
+      if (currentFilter === 'all') renderProducts(PRODUCTS);
+      else renderProducts(PRODUCTS.filter(p => p.category === currentFilter));
+    }
+
+    function filterCategory(cat, btnEl) {
+      currentFilter = cat;
       document.querySelectorAll('.cat-btn').forEach(b => {
         b.classList.remove('bg-emerald-700', 'text-white');
         b.classList.add('bg-white', 'border', 'border-gray-200', 'text-gray-700');
       });
-      event.target.classList.remove('bg-white', 'border', 'border-gray-200', 'text-gray-700');
-      event.target.classList.add('bg-emerald-700', 'text-white');
-
-      if (cat === 'all') renderProducts(PRODUCTS);
-      else renderProducts(PRODUCTS.filter(p => p.category === cat));
+      if (btnEl) {
+        btnEl.classList.remove('bg-white', 'border', 'border-gray-200', 'text-gray-700');
+        btnEl.classList.add('bg-emerald-700', 'text-white');
+      }
+      applyFilter();
     }
 
     function toggleInquiry() {
-      const drawer = document.getElementById('inquiry-drawer');
-      drawer.classList.toggle('translate-x-full');
+      document.getElementById('inquiry-drawer').classList.toggle('translate-x-full');
     }
 
     function addToCart(id) {
