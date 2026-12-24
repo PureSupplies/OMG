@@ -61,6 +61,39 @@
     </div>
 
     <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6"></div>
+
+    <!-- Reviews Section -->
+    <section id="reviews-section" class="mt-14 border border-black bg-white p-6">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-black">
+        <div>
+          <h2 class="luxury-title text-xl font-bold text-black tracking-wide">Customer Reviews</h2>
+          <p id="review-summary" class="text-sm text-neutral-700 mt-1">5.0 / 5.0 • 0 reviews</p>
+        </div>
+        <button onclick="resetReviews()" class="border border-black bg-white hover:bg-neutral-100 text-black px-3.5 py-2 text-xs font-semibold uppercase tracking-wider self-start md:self-auto transition">
+          Reset Reviews
+        </button>
+      </div>
+
+      <form id="review-form" onsubmit="submitReview(event)" class="mt-6 grid grid-cols-1 md:grid-cols-4 gap-3 bg-neutral-50 border border-black p-4">
+        <input id="reviewer-name" type="text" required placeholder="Your name" class="border border-black bg-white px-3 py-2 text-sm">
+        <select id="reviewer-rating" class="border border-black bg-white px-3 py-2 text-sm">
+          <option value="5">5 Stars</option>
+          <option value="4">4 Stars</option>
+          <option value="3">3 Stars</option>
+          <option value="2">2 Stars</option>
+          <option value="1">1 Star</option>
+        </select>
+        <select id="reviewer-product" class="border border-black bg-white px-3 py-2 text-sm">
+          <option value="">General Order</option>
+        </select>
+        <button type="submit" class="bg-black hover:bg-neutral-800 text-white px-4 py-2 text-sm font-semibold transition">
+          Add Review
+        </button>
+        <textarea id="reviewer-comment" required rows="2" placeholder="Write a review..." class="md:col-span-4 border border-black bg-white px-3 py-2 text-sm"></textarea>
+      </form>
+
+      <div id="reviews-list" class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+    </section>
   </main>
 
   <footer class="bg-white text-black mt-12 border-t border-black">
@@ -133,8 +166,6 @@
       return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
     }
 
-    // Optional: paste live Wix Media URLs into images: [...] to override the reference SVGs.
-    // Only set weight (~...) for non-catty items that have a weight.
     const PRODUCTS = [
       { id: "beef-bone", name: "Beef with Bone", category: "beef", price: "$115/catty", weight: "", vary: true, images: [] },
       { id: "beef-boneless", name: "Boneless Beef Cuts / Cubes", category: "beef", price: "$120/catty", weight: "", vary: false, images: [] },
@@ -158,10 +189,101 @@
       { id: "mutton-whole", name: "Whole Mutton (4 Pieces)", category: "mutton", price: "$130/catty", weight: "", vary: true, images: [] }
     ];
 
+    const REVIEWS_STORAGE_KEY = "pure_supplies_reviews_v1";
+    const DEFAULT_REVIEWS = [
+      { id: "r1", name: "Tariq M.", rating: 5, product: "Mutton Chops", comment: "Clean vacuum packing and consistent cuts. Easy pickup in Kowloon Bay." },
+      { id: "r2", name: "Ayesha K.", rating: 5, product: "Boneless Beef Cuts / Cubes", comment: "Fresh cold-chain delivery and great quality for family dinners." },
+      { id: "r3", name: "Chef Daniel H.", rating: 5, product: "Beef Tenderloin", comment: "Reliable wholesale communication and fair pricing once confirmed." }
+    ];
+
     const slideIndex = {};
     let currentFilter = 'all';
     let orderMode = 'retail';
     let cart = {};
+    let reviews = loadReviews();
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+
+    function loadReviews() {
+      try {
+        const raw = localStorage.getItem(REVIEWS_STORAGE_KEY);
+        if (!raw) return [...DEFAULT_REVIEWS];
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [...DEFAULT_REVIEWS];
+      } catch (_) {
+        return [...DEFAULT_REVIEWS];
+      }
+    }
+
+    function saveReviews() {
+      try {
+        localStorage.setItem(REVIEWS_STORAGE_KEY, JSON.stringify(reviews));
+      } catch (_) {}
+    }
+
+    function populateReviewProducts() {
+      const select = document.getElementById('reviewer-product');
+      select.innerHTML = '<option value="">General Order</option>' + PRODUCTS.map(p =>
+        `<option value="${escapeHtml(p.name)}">${escapeHtml(p.name)}</option>`
+      ).join('');
+    }
+
+    function renderStars(rating) {
+      const count = Math.max(1, Math.min(5, Number(rating) || 5));
+      return Array.from({ length: 5 }, (_, i) =>
+        `<i class="${i < count ? 'fa-solid' : 'fa-regular'} fa-star text-xs"></i>`
+      ).join('');
+    }
+
+    function renderReviews() {
+      const list = document.getElementById('reviews-list');
+      const summary = document.getElementById('review-summary');
+      const total = reviews.length;
+      const avg = total
+        ? (reviews.reduce((sum, r) => sum + (Number(r.rating) || 5), 0) / total).toFixed(1)
+        : "0.0";
+      summary.textContent = `${avg} / 5.0 • ${total} ${total === 1 ? 'review' : 'reviews'}`;
+
+      if (!total) {
+        list.innerHTML = '<p class="text-neutral-600 text-sm md:col-span-3">No reviews yet. Add the first review above.</p>';
+        return;
+      }
+
+      list.innerHTML = reviews.map(r => `
+        <article class="border border-black bg-white p-4 flex flex-col justify-between gap-3">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1">${renderStars(r.rating)}</div>
+              ${r.product ? `<span class="text-[10px] font-semibold uppercase tracking-wider border border-black px-2 py-0.5">${escapeHtml(r.product)}</span>` : ''}
+            </div>
+            <p class="text-sm text-black mt-3 leading-relaxed">"${escapeHtml(r.comment)}"</p>
+          </div>
+          <p class="text-xs font-bold text-black uppercase tracking-wider">${escapeHtml(r.name)}</p>
+        </article>
+      `).join('');
+    }
+
+    function submitReview(event) {
+      event.preventDefault();
+      const name = document.getElementById('reviewer-name').value.trim();
+      const rating = Number(document.getElementById('reviewer-rating').value) || 5;
+      const product = document.getElementById('reviewer-product').value;
+      const comment = document.getElementById('reviewer-comment').value.trim();
+      if (!name || !comment) return;
+
+      reviews.unshift({ id: 'r_' + Date.now(), name, rating, product, comment });
+      saveReviews();
+      renderReviews();
+      event.target.reset();
+    }
+
+    function resetReviews() {
+      reviews = [...DEFAULT_REVIEWS];
+      saveReviews();
+      renderReviews();
+    }
 
     function displayPrice(p) {
       return orderMode === 'wholesale' ? 'Wholesale: Price TBC' : p.price;
@@ -341,6 +463,8 @@
       window.location.href = `mailto:sales@puresupplies.net?subject=${subject}&body=${body}`;
     }
 
+    populateReviewProducts();
+    renderReviews();
     renderProducts(PRODUCTS);
   </script>
 </body>
