@@ -17,17 +17,17 @@
   <header class="bg-white border-b border-black sticky top-0 z-40">
     <div class="max-w-7xl mx-auto px-4 py-4 flex flex-col md:flex-row justify-between items-center gap-4">
       <div class="text-center md:text-left">
-        <h1 class="luxury-title text-2xl md:text-3xl font-bold text-black tracking-wide">PURE SUPPLIES TRADING COMPANY LIMITED</h1>
+        <h1 class="luxury-title text-2xl md:text-3xl font-bold text-black tracking-wide leading-tight">PURE SUPPLIES TRADING COMPANY LIMITED</h1>
         <p class="text-xs md:text-sm text-neutral-700 tracking-widest font-medium mt-1">WHERE PURITY MEETS PRESTIGE • 清真食品 CHINA HALAL FOOD</p>
       </div>
       <div class="flex flex-wrap items-center justify-center gap-2.5">
         <div class="inline-flex border border-black rounded-full p-0.5 bg-white text-xs font-semibold">
-          <button id="mode-retail" onclick="setOrderMode('retail')" class="px-3.5 py-1.5 rounded-full bg-black text-white transition">Retail (Store)</button>
-          <button id="mode-wholesale" onclick="setOrderMode('wholesale')" class="px-3.5 py-1.5 rounded-full text-black hover:bg-neutral-100 transition">Wholesale (Direct)</button>
+          <button id="mode-retail" onclick="setOrderMode('retail')" class="px-3.5 py-1.5 rounded-full bg-black text-white transition">Retail</button>
+          <button id="mode-wholesale" onclick="setOrderMode('wholesale')" class="px-3.5 py-1.5 rounded-full text-black hover:bg-neutral-100 transition">Wholesale</button>
         </div>
         <button onclick="toggleInquiry()" class="relative bg-black text-white px-5 py-2.5 rounded-full font-semibold hover:bg-neutral-800 transition flex items-center gap-2 text-sm">
           <i class="fa-solid fa-receipt text-base !text-white"></i>
-          <span class="text-white">Wholesale Cart</span>
+          <span class="text-white">Inquiry Cart</span>
           <span id="cart-badge" class="bg-white text-black text-xs font-bold px-2 py-0.5 rounded-full">0</span>
         </button>
         <a href="https://wa.me/85267963669" target="_blank" rel="noopener" class="bg-white border border-black hover:bg-neutral-100 text-black px-4 py-2.5 rounded-full font-semibold transition flex items-center gap-2 text-sm">
@@ -39,22 +39,22 @@
   </header>
 
   <main class="max-w-7xl mx-auto px-4 py-8 flex-1 w-full">
-    <div id="mode-banner" class="mb-6 border border-black bg-neutral-50 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-      <div id="mode-banner-text" class="text-sm">
-        <p class="font-bold uppercase tracking-wider">Retail Checkout Mode</p>
-        <p class="text-neutral-700">Click <strong>Buy in Store</strong> to check out via Wix Stores (or switch to <strong>Wholesale</strong> for direct TBC quotes &amp; invoicing).</p>
+    <div id="mode-banner" class="mb-6 border border-black bg-neutral-50 px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div id="mode-banner-text" class="text-sm leading-snug">
+        <p class="font-bold uppercase tracking-wider">Retail Mode</p>
+        <p class="text-neutral-700 mt-0.5">Select items to inquire or switch to Wholesale for direct TBC quotes.</p>
       </div>
-      <button onclick="setOrderMode(orderMode === 'retail' ? 'wholesale' : 'retail')" class="border border-black bg-white hover:bg-black hover:text-white px-4 py-2 text-xs font-bold uppercase tracking-wider transition shrink-0">
+      <button onclick="setOrderMode(orderMode === 'retail' ? 'wholesale' : 'retail')" class="border border-black bg-white hover:bg-black hover:text-white px-4 py-2 text-xs font-bold uppercase tracking-wider transition shrink-0 self-start sm:self-center">
         Switch Mode
       </button>
     </div>
 
-    <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8 bg-white p-4 border border-black">
-      <div>
-        <h2 class="text-lg font-bold text-black">Official Product Catalog</h2>
-        <p class="text-sm text-neutral-700">Vacuum-sealed, Halal certified, cold-chain packed. Photos shown are reference packs; weights marked ~ are reference weights.</p>
+    <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8 bg-white px-5 py-4 border border-black">
+      <div class="min-w-0">
+        <h2 class="text-lg font-bold text-black leading-snug">Official Product Catalog</h2>
+        <p class="text-sm text-neutral-700 mt-0.5 leading-snug">*photos for reference only</p>
       </div>
-      <div class="flex flex-wrap gap-2">
+      <div class="flex flex-wrap items-center gap-2 shrink-0">
         <button onclick="filterCategory('all', this)" class="cat-btn px-4 py-2 border border-black bg-black text-white text-sm font-semibold transition">All Items</button>
         <button onclick="filterCategory('beef', this)" class="cat-btn px-4 py-2 border border-black bg-white text-black text-sm font-semibold hover:bg-neutral-100 transition">Beef</button>
         <button onclick="filterCategory('mutton', this)" class="cat-btn px-4 py-2 border border-black bg-white text-black text-sm font-semibold hover:bg-neutral-100 transition">Mutton &amp; Lamb</button>
@@ -68,7 +68,7 @@
     <div class="max-w-7xl mx-auto px-4 py-10 grid grid-cols-1 md:grid-cols-3 gap-8 text-sm">
       <div>
         <h3 class="luxury-title text-black font-bold text-base tracking-wide">Pure Supplies Trading Company Limited</h3>
-        <p class="mt-2 text-neutral-700">Where Purity Meets Prestige • Retail store checkout &amp; direct wholesale supply.</p>
+        <p class="mt-2 text-neutral-700">Where Purity Meets Prestige • Retail &amp; wholesale cold-chain supply.</p>
         <p class="mt-3 text-xs text-black">Website: <a href="https://www.puresupplies.net" target="_blank" rel="noopener" class="underline">www.puresupplies.net</a></p>
       </div>
       <div>
@@ -89,31 +89,35 @@
 
   <div id="inquiry-drawer" class="fixed inset-y-0 right-0 w-full max-w-md bg-white border-l border-black z-50 transform translate-x-full transition-transform duration-300 flex flex-col">
     <div class="p-4 bg-black text-white flex justify-between items-center">
-      <h3 class="font-bold luxury-title text-lg text-white">Wholesale Inquiry Cart</h3>
+      <h3 class="font-bold luxury-title text-lg text-white">Inquiry Cart</h3>
       <button onclick="toggleInquiry()" class="text-white text-xl"><i class="fa-solid fa-xmark !text-white"></i></button>
     </div>
     <div class="p-4 border-b border-black bg-neutral-50 space-y-2 text-xs">
-      <p class="font-bold uppercase tracking-wider">Direct Contact Details (Price TBC)</p>
-      <input id="company-name" type="text" placeholder="Company / Restaurant name" class="w-full border border-black bg-white px-3 py-2 text-sm">
+      <p class="font-bold uppercase tracking-wider">Direct Contact Details</p>
+      <input id="company-name" type="text" placeholder="Company / Restaurant name (optional)" class="w-full border border-black bg-white px-3 py-2 text-sm">
       <input id="contact-note" type="text" placeholder="Delivery date / pickup note (optional)" class="w-full border border-black bg-white px-3 py-2 text-sm">
     </div>
     <div id="cart-items" class="flex-1 overflow-y-auto p-4 space-y-4">
-      <p class="text-neutral-600 text-center py-8">No items added to wholesale cart yet.</p>
+      <p class="text-neutral-600 text-center py-8">No items added to cart yet.</p>
     </div>
     <div class="p-4 border-t border-black bg-white space-y-2">
       <button onclick="sendWhatsAppInquiry()" class="w-full bg-black hover:bg-neutral-800 text-white py-3 font-bold flex justify-center items-center gap-2 transition">
         <i class="fa-brands fa-whatsapp text-lg !text-white"></i>
-        <span class="text-white">Send Wholesale Quote via WhatsApp</span>
+        <span class="text-white">Send Inquiry via WhatsApp</span>
       </button>
       <button onclick="sendEmailInquiry()" class="w-full bg-white border border-black hover:bg-neutral-100 text-black py-2.5 text-sm font-semibold flex justify-center items-center gap-2 transition">
         <i class="fa-solid fa-envelope"></i>
-        <span>Email for Wix Invoice</span>
+        <span>Send Inquiry via Email</span>
       </button>
     </div>
   </div>
 
   <script>
     function makeRefPhoto(title, weightLabel) {
+      const weightLine = weightLabel
+        ? `<text x="200" y="320" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#525252">${weightLabel}</text>`
+        : '';
+      const packWeight = weightLabel || 'HALAL';
       const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">
         <rect width="400" height="400" fill="#ffffff"/>
         <rect x="42" y="34" width="316" height="332" rx="14" fill="#fafafa" stroke="#000000" stroke-width="2"/>
@@ -122,41 +126,37 @@
         <text x="118" y="110" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700" fill="#000000">HALAL</text>
         <rect x="206" y="78" width="114" height="54" rx="4" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
         <text x="263" y="101" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="700" fill="#000000">REF PACK</text>
-        <text x="263" y="118" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#000000">${weightLabel}</text>
-        <text x="200" y="176" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700" fill="#000000">PHOTO FOR REFERENCE</text>
+        <text x="263" y="118" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#000000">${packWeight}</text>
+        <text x="200" y="176" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700" fill="#000000">*photos for reference only</text>
         <text x="200" y="294" text-anchor="middle" font-family="sans-serif" font-size="15" font-weight="700" fill="#000000">${title}</text>
-        <text x="200" y="320" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#525252">Weight: ${weightLabel}</text>
+        ${weightLine}
       </svg>`;
       return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
     }
 
-    // Optional: paste your published Wix Stores product URLs here for Retail instant checkout.
-    const RETAIL_STORE_URLS = {
-      // "beef-bone": "https://www.puresupplies.net/product-page/beef-with-bone"
-    };
-
     // Optional: paste live Wix Media URLs into images: [...] to override the reference SVGs.
+    // Only set weight (~...) for non-catty items that have a weight.
     const PRODUCTS = [
-      { id: "beef-bone", name: "Beef with Bone", category: "beef", price: "$115/catty", weight: "~600g", vary: true, images: [] },
-      { id: "beef-boneless", name: "Boneless Beef Cuts / Cubes", category: "beef", price: "$120/catty", weight: "~600g", vary: false, images: [] },
-      { id: "beef-keema", name: "Beef Keema", category: "beef", price: "$120/catty", weight: "~600g", vary: false, images: [] },
-      { id: "beef-keema-fat", name: "Beef Keema with Fat", category: "beef", price: "$115/catty", weight: "~600g", vary: false, images: [] },
-      { id: "beef-tenderloin", name: "Beef Tenderloin", category: "beef", price: "$160/catty", weight: "~600g", vary: false, images: [] },
-      { id: "beef-marbled", name: "Beef Marbled Steak", category: "beef", price: "$180/catty", weight: "~350g", vary: true, images: [] },
-      { id: "beef-fillet", name: "Filet Mignon Steak", category: "beef", price: "$180/catty", weight: "~300g", vary: true, images: [] },
-      { id: "beef-london", name: "London Broil", category: "beef", price: "$150/catty", weight: "~350g", vary: true, images: [] },
-      { id: "beef-chuck", name: "Chuck Steak", category: "beef", price: "$150/catty", weight: "~600g", vary: true, images: [] },
+      { id: "beef-bone", name: "Beef with Bone", category: "beef", price: "$115/catty", weight: "", vary: true, images: [] },
+      { id: "beef-boneless", name: "Boneless Beef Cuts / Cubes", category: "beef", price: "$120/catty", weight: "", vary: false, images: [] },
+      { id: "beef-keema", name: "Beef Keema", category: "beef", price: "$120/catty", weight: "", vary: false, images: [] },
+      { id: "beef-keema-fat", name: "Beef Keema with Fat", category: "beef", price: "$115/catty", weight: "", vary: false, images: [] },
+      { id: "beef-tenderloin", name: "Beef Tenderloin", category: "beef", price: "$160/catty", weight: "", vary: false, images: [] },
+      { id: "beef-marbled", name: "Beef Marbled Steak", category: "beef", price: "$180/catty", weight: "", vary: true, images: [] },
+      { id: "beef-fillet", name: "Filet Mignon Steak", category: "beef", price: "$180/catty", weight: "", vary: true, images: [] },
+      { id: "beef-london", name: "London Broil", category: "beef", price: "$150/catty", weight: "", vary: true, images: [] },
+      { id: "beef-chuck", name: "Chuck Steak", category: "beef", price: "$150/catty", weight: "", vary: true, images: [] },
       { id: "beef-soup-bones", name: "Beef Soup Bones (Leg)", category: "beef", price: "$30/~900g", weight: "~900g", vary: true, images: [] },
       { id: "beef-kidney", name: "Beef Kidney", category: "beef", price: "$250/~1.71kg", weight: "~1.71kg", vary: true, images: [] },
       { id: "beef-tail", name: "Beef Tail", category: "beef", price: "$500/~1.85kg", weight: "~1.85kg", vary: true, images: [] },
-      { id: "beef-mince", name: "Beef Minced", category: "beef", price: "$120/catty", weight: "~600g", vary: false, images: [] },
-      { id: "mutton-neck", name: "Mutton Neck", category: "mutton", price: "$150/catty", weight: "~600g", vary: false, images: [] },
-      { id: "mutton-back", name: "Mutton Back", category: "mutton", price: "$150/catty", weight: "~600g", vary: false, images: [] },
-      { id: "mutton-chops", name: "Mutton Chops", category: "mutton", price: "$160/catty", weight: "~600g", vary: false, images: [] },
-      { id: "mutton-shoulder", name: "Mutton Shoulder", category: "mutton", price: "$150/catty", weight: "~600g", vary: false, images: [] },
-      { id: "mutton-raan", name: "Mutton Raan (Leg)", category: "mutton", price: "$150/catty", weight: "~1.0kg", vary: true, images: [] },
-      { id: "mutton-mixed", name: "Mutton Mixed Cuts", category: "mutton", price: "$140/catty", weight: "~600g", vary: false, images: [] },
-      { id: "mutton-whole", name: "Whole Mutton (4 Pieces)", category: "mutton", price: "$130/catty", weight: "~primal", vary: true, images: [] }
+      { id: "beef-mince", name: "Beef Minced", category: "beef", price: "$120/catty", weight: "", vary: false, images: [] },
+      { id: "mutton-neck", name: "Mutton Neck", category: "mutton", price: "$150/catty", weight: "", vary: false, images: [] },
+      { id: "mutton-back", name: "Mutton Back", category: "mutton", price: "$150/catty", weight: "", vary: false, images: [] },
+      { id: "mutton-chops", name: "Mutton Chops", category: "mutton", price: "$160/catty", weight: "", vary: false, images: [] },
+      { id: "mutton-shoulder", name: "Mutton Shoulder", category: "mutton", price: "$150/catty", weight: "", vary: false, images: [] },
+      { id: "mutton-raan", name: "Mutton Raan (Leg)", category: "mutton", price: "$150/catty", weight: "", vary: true, images: [] },
+      { id: "mutton-mixed", name: "Mutton Mixed Cuts", category: "mutton", price: "$140/catty", weight: "", vary: false, images: [] },
+      { id: "mutton-whole", name: "Whole Mutton (4 Pieces)", category: "mutton", price: "$130/catty", weight: "", vary: true, images: [] }
     ];
 
     const slideIndex = {};
@@ -177,11 +177,11 @@
       if (mode === 'wholesale') {
         wholesaleBtn.className = 'px-3.5 py-1.5 rounded-full bg-black text-white transition';
         retailBtn.className = 'px-3.5 py-1.5 rounded-full text-black hover:bg-neutral-100 transition';
-        bannerText.innerHTML = '<p class="font-bold uppercase tracking-wider">Wholesale Direct Mode</p><p class="text-neutral-700">Prices are confirmed upon inquiry (TBC). Add items to request a quote or Wix Invoice via WhatsApp/Email.</p>';
+        bannerText.innerHTML = '<p class="font-bold uppercase tracking-wider">Wholesale Mode</p><p class="text-neutral-700 mt-0.5">Prices confirmed on inquiry (TBC). Add items to request a quote via WhatsApp or Email.</p>';
       } else {
         retailBtn.className = 'px-3.5 py-1.5 rounded-full bg-black text-white transition';
         wholesaleBtn.className = 'px-3.5 py-1.5 rounded-full text-black hover:bg-neutral-100 transition';
-        bannerText.innerHTML = '<p class="font-bold uppercase tracking-wider">Retail Checkout Mode</p><p class="text-neutral-700">Click <strong>Buy in Store</strong> to check out via Wix Stores (or switch to <strong>Wholesale</strong> for direct TBC quotes &amp; invoicing).</p>';
+        bannerText.innerHTML = '<p class="font-bold uppercase tracking-wider">Retail Mode</p><p class="text-neutral-700 mt-0.5">Select items to inquire or switch to Wholesale for direct TBC quotes.</p>';
       }
       applyFilter();
     }
@@ -192,25 +192,6 @@
       return [makeRefPhoto(p.name, p.weight)];
     }
 
-    function handleRetailOrWholesale(id) {
-      if (orderMode === 'retail') {
-        const storeUrl = RETAIL_STORE_URLS[id];
-        if (storeUrl && storeUrl.startsWith("https://")) {
-          try {
-            window.top.location.href = storeUrl;
-          } catch (_) {
-            window.open(storeUrl, '_blank', 'noopener');
-          }
-          return;
-        }
-        setOrderMode('wholesale');
-        addToCart(id);
-        toggleInquiry();
-        return;
-      }
-      addToCart(id);
-    }
-
     function renderProducts(items) {
       const grid = document.getElementById('product-grid');
       grid.innerHTML = items.map(p => {
@@ -218,18 +199,14 @@
         const idx = slideIndex[p.id] || 0;
         const src = imgs[idx % imgs.length];
         const hasSlides = imgs.length > 1;
-        const hasStoreUrl = Boolean(RETAIL_STORE_URLS[p.id]);
-
-        const ctaLabel = orderMode === 'wholesale'
-          ? 'Add to Wholesale Cart'
-          : (hasStoreUrl ? 'Buy in Store' : 'Request Quote / Invoice');
+        const ctaLabel = orderMode === 'wholesale' ? 'Add to Wholesale Cart' : 'Add to Inquiry';
 
         return `
           <div class="bg-white border border-black flex flex-col">
             <div class="relative bg-white aspect-square flex items-center justify-center p-4 border-b border-black">
               <img src="${src}" alt="${p.name}" class="max-h-full max-w-full object-contain">
-              <span class="absolute top-3 left-3 bg-black text-white text-[10px] font-bold px-2 py-1 uppercase tracking-wider">Halal</span>
-              ${p.vary ? '<span class="absolute top-3 right-3 bg-white border border-black text-black text-[10px] font-semibold px-2 py-1">Varies</span>' : ''}
+              <span class="absolute top-3 left-3 bg-black text-white text-[10px] font-bold px-2 py-1 uppercase tracking-wider leading-none">Halal</span>
+              ${p.vary ? '<span class="absolute top-3 right-3 bg-white border border-black text-black text-[10px] font-semibold px-2 py-1 leading-none">Varies</span>' : ''}
               ${hasSlides ? `
                 <button onclick="prevSlide('${p.id}')" aria-label="Previous image" class="absolute left-2 top-1/2 -translate-y-1/2 bg-white border border-black w-8 h-8 flex items-center justify-center">
                   <i class="fa-solid fa-chevron-left text-xs"></i>
@@ -241,17 +218,17 @@
               ` : ''}
             </div>
             <div class="p-4 flex-1 flex flex-col justify-between">
-              <div>
-                <div class="flex items-center justify-between gap-2">
-                  <span class="text-[10px] font-bold text-black uppercase tracking-wider">${p.category}</span>
-                  <span class="text-[10px] text-neutral-600">${p.weight}</span>
+              <div class="min-w-0">
+                <div class="flex items-baseline justify-between gap-2">
+                  <span class="text-[10px] font-bold text-black uppercase tracking-wider leading-none">${p.category}</span>
+                  ${p.weight ? `<span class="text-xs font-medium text-neutral-700 leading-none shrink-0">${p.weight}</span>` : ''}
                 </div>
-                <h3 class="font-bold text-black text-base mt-1 line-clamp-1">${p.name}</h3>
-                <p class="text-black font-extrabold text-base mt-1">${displayPrice(p)}</p>
+                <h3 class="font-bold text-black text-base mt-2 leading-snug line-clamp-1">${p.name}</h3>
+                <p class="text-black font-extrabold text-base mt-1 leading-snug">${displayPrice(p)}</p>
               </div>
               <div class="mt-4">
-                <button onclick="handleRetailOrWholesale('${p.id}')" class="w-full bg-black hover:bg-neutral-800 text-white text-sm font-semibold py-2 px-3 transition flex items-center justify-center gap-1.5">
-                  <i class="fa-solid ${orderMode === 'retail' && hasStoreUrl ? 'fa-arrow-up-right-from-square' : 'fa-plus'} !text-white"></i>
+                <button onclick="addToCart('${p.id}')" class="w-full bg-black hover:bg-neutral-800 text-white text-sm font-semibold py-2.5 px-3 transition flex items-center justify-center gap-1.5">
+                  <i class="fa-solid fa-plus !text-white"></i>
                   <span class="text-white">${ctaLabel}</span>
                 </button>
               </div>
@@ -307,21 +284,22 @@
       badge.textContent = totalCount;
 
       if (totalCount === 0) {
-        itemsContainer.innerHTML = '<p class="text-neutral-600 text-center py-8">No items added to wholesale cart yet.</p>';
+        itemsContainer.innerHTML = '<p class="text-neutral-600 text-center py-8">No items added to cart yet.</p>';
         return;
       }
 
       itemsContainer.innerHTML = Object.entries(cart).map(([id, qty]) => {
         const p = PRODUCTS.find(prod => prod.id === id);
+        const weightSuffix = p.weight ? ` (${p.weight})` : '';
         return `
-          <div class="flex items-center justify-between border-b border-neutral-200 pb-3">
-            <div>
-              <h4 class="font-semibold text-black text-sm">${p.name} (${p.weight})</h4>
-              <p class="text-neutral-700 text-xs">Wholesale: Price TBC</p>
+          <div class="flex items-center justify-between border-b border-neutral-200 pb-3 gap-3">
+            <div class="min-w-0">
+              <h4 class="font-semibold text-black text-sm leading-snug truncate">${p.name}${weightSuffix}</h4>
+              <p class="text-neutral-700 text-xs mt-0.5">${displayPrice(p)}</p>
             </div>
-            <div class="flex items-center gap-2">
+            <div class="flex items-center gap-2 shrink-0">
               <button onclick="changeQty('${id}', -1)" class="w-7 h-7 border border-black bg-white text-black font-bold hover:bg-neutral-100">-</button>
-              <span class="text-sm font-semibold">${qty}</span>
+              <span class="text-sm font-semibold w-4 text-center">${qty}</span>
               <button onclick="changeQty('${id}', 1)" class="w-7 h-7 border border-black bg-white text-black font-bold hover:bg-neutral-100">+</button>
             </div>
           </div>
@@ -338,26 +316,28 @@
     function buildInquiryMessage() {
       const company = document.getElementById('company-name').value.trim();
       const note = document.getElementById('contact-note').value.trim();
-      let msg = "Hello Pure Supplies Trading Co., I would like a WHOLESALE QUOTE / WIX INVOICE (Price TBC):\n";
+      const modeLabel = orderMode === 'wholesale' ? 'WHOLESALE QUOTE (Price TBC)' : 'RETAIL INQUIRY';
+      let msg = `Hello Pure Supplies Trading Co., I would like to submit a ${modeLabel}:\n`;
       if (company) msg += `Company/Restaurant: ${company}\n`;
       if (note) msg += `Note: ${note}\n`;
       msg += "\n";
       Object.entries(cart).forEach(([id, qty]) => {
         const p = PRODUCTS.find(prod => prod.id === id);
-        msg += `• ${p.name} (${p.weight}) — Qty: ${qty}\n`;
+        const weightSuffix = p.weight ? ` (${p.weight})` : '';
+        msg += `• ${p.name}${weightSuffix} — Qty: ${qty}\n`;
       });
-      msg += "\nPlease confirm final pricing, weight variations, and delivery schedule.";
+      msg += "\nPlease confirm availability and delivery schedule.";
       return msg;
     }
 
     function sendWhatsAppInquiry() {
-      if (Object.keys(cart).length === 0) return alert('Please add items to the wholesale cart first.');
+      if (Object.keys(cart).length === 0) return alert('Please add items to the cart first.');
       window.open(`https://wa.me/85267963669?text=${encodeURIComponent(buildInquiryMessage())}`, '_blank', 'noopener');
     }
 
     function sendEmailInquiry() {
-      if (Object.keys(cart).length === 0) return alert('Please add items to the wholesale cart first.');
-      const subject = encodeURIComponent('Wholesale Quote & Invoice Request - Pure Supplies');
+      if (Object.keys(cart).length === 0) return alert('Please add items to the cart first.');
+      const subject = encodeURIComponent('Inquiry - Pure Supplies Trading Co.');
       const body = encodeURIComponent(buildInquiryMessage());
       window.location.href = `mailto:sales@puresupplies.net?subject=${subject}&body=${body}`;
     }
