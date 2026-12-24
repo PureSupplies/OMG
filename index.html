@@ -12,7 +12,7 @@
     .luxury-title { font-family: 'Cinzel', serif; }
   </style>
 </head>
-<body>
+<body class="flex flex-col min-h-screen">
   <header class="bg-white border-b border-gray-100 sticky top-0 z-40 shadow-sm">
     <div class="max-w-7xl mx-auto px-4 py-4 flex flex-col md:flex-row justify-between items-center gap-4">
       <div class="text-center md:text-left">
@@ -25,7 +25,7 @@
           <span>Inquiry Cart</span>
           <span id="cart-badge" class="bg-amber-400 text-emerald-950 text-xs font-bold px-2 py-0.5 rounded-full">0</span>
         </button>
-        <a href="https://wa.me/85267963669" target="_blank" class="bg-emerald-500 hover:bg-emerald-600 text-white px-4 py-2.5 rounded-full font-semibold transition flex items-center gap-2 text-sm">
+        <a href="https://wa.me/85267963669" target="_blank" rel="noopener" class="bg-emerald-500 hover:bg-emerald-600 text-white px-4 py-2.5 rounded-full font-semibold transition flex items-center gap-2 text-sm">
           <i class="fa-brands fa-whatsapp text-lg"></i>
           <span>WhatsApp</span>
         </a>
@@ -33,7 +33,7 @@
     </div>
   </header>
 
-  <main class="max-w-7xl mx-auto px-4 py-8">
+  <main class="max-w-7xl mx-auto px-4 py-8 flex-1 w-full">
     <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8 bg-emerald-50 p-4 rounded-xl border border-emerald-100">
       <div>
         <h2 class="text-lg font-bold text-emerald-900">Official Product Price Catalog</h2>
@@ -48,6 +48,29 @@
 
     <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6"></div>
   </main>
+
+  <footer class="bg-emerald-950 text-emerald-100 mt-12 border-t border-emerald-900">
+    <div class="max-w-7xl mx-auto px-4 py-10 grid grid-cols-1 md:grid-cols-3 gap-8 text-sm">
+      <div>
+        <h3 class="luxury-title text-white font-bold text-base tracking-wide">Pure Supplies Trading Company Limited</h3>
+        <p class="mt-2 text-emerald-300/90">Where Purity Meets Prestige • Fresh stock inquiries & wholesale cold-chain supply.</p>
+        <p class="mt-3 text-xs text-emerald-400">Website: <a href="https://www.puresupplies.net" target="_blank" rel="noopener" class="underline hover:text-white">www.puresupplies.net</a></p>
+      </div>
+      <div>
+        <h4 class="font-semibold text-white uppercase tracking-wider text-xs mb-2">Workshop & Pickup</h4>
+        <p class="leading-relaxed text-emerald-200">
+          Workshop 32, 3/F, Sino Industrial Plaza,<br>
+          9 Kai Cheung Road, Kowloon Bay, Kowloon
+        </p>
+      </div>
+      <div class="space-y-2">
+        <h4 class="font-semibold text-white uppercase tracking-wider text-xs mb-2">Contact</h4>
+        <p><i class="fa-solid fa-phone mr-2 text-amber-400"></i><a href="tel:+85267963669" class="hover:text-white">6796 3669</a></p>
+        <p><i class="fa-solid fa-envelope mr-2 text-amber-400"></i><a href="mailto:sales@puresupplies.net" class="hover:text-white">sales@puresupplies.net</a></p>
+        <p><i class="fa-brands fa-instagram mr-2 text-amber-400"></i><a href="https://www.instagram.com/puresuppliesofficial/" target="_blank" rel="noopener" class="hover:text-white">@puresuppliesofficial</a></p>
+      </div>
+    </div>
+  </footer>
 
   <div id="inquiry-drawer" class="fixed inset-y-0 right-0 w-full max-w-md bg-white shadow-2xl z-50 transform translate-x-full transition-transform duration-300 flex flex-col">
     <div class="p-4 bg-emerald-900 text-white flex justify-between items-center">
@@ -67,28 +90,28 @@
 
   <script>
     const PLACEHOLDER_IMG = "data:image/svg+xml;utf8," + encodeURIComponent(
-      '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400"><rect width="400" height="400" fill="#f8fafc"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#64748b" font-family="sans-serif" font-size="16">Add Wix Media URL</text></svg>'
+      '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400"><rect width="400" height="400" fill="#f8fafc"/><rect x="24" y="24" width="352" height="352" rx="16" fill="none" stroke="#cbd5e1" stroke-dasharray="8 8"/><text x="50%" y="47%" dominant-baseline="middle" text-anchor="middle" fill="#334155" font-family="sans-serif" font-size="16" font-weight="600">Image Pending Upload</text><text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" fill="#64748b" font-family="sans-serif" font-size="12">Add Wix Media URL in PRODUCTS</text></svg>'
     );
 
-    // Note: Links below use the exact URLs you shared. If any Wix link returns 404, re-copy its media ID from Wix Media Manager.
+    // Replace TODO_WIX_MEDIA_URL entries with fresh URLs copied from Wix Media Manager.
     const PRODUCTS = [
-      { id: "beef-bone", name: "Beef with Bone", category: "beef", price: "$115/catty", vary: true, images: ["https://static.wixstatic.com/media/72b74a_8a22d807f5774026acae841a3e64fb2a~mv2.jpeg"] },
-      { id: "beef-boneless", name: "Boneless Beef Cuts / Cubes", category: "beef", price: "$120/catty", vary: false, images: ["https://static.wixstatic.com/media/72b74a_723f3233f004431b8d65b4f649b4ea74~mv2.jpg"] },
+      { id: "beef-bone", name: "Beef with Bone", category: "beef", price: "$115/catty", vary: true, images: ["TODO_WIX_MEDIA_URL"] },
+      { id: "beef-boneless", name: "Boneless Beef Cuts / Cubes", category: "beef", price: "$120/catty", vary: false, images: ["TODO_WIX_MEDIA_URL"] },
       { id: "beef-keema", name: "Beef Keema", category: "beef", price: "$120/catty", vary: false, images: ["TODO_WIX_MEDIA_URL"] },
-      { id: "beef-keema-fat", name: "Beef Keema with Fat", category: "beef", price: "$115/catty", vary: false, images: ["https://static.wixstatic.com/media/72b74a_287148fec6fe4a9bb3e9723f9b3903eb~mv2.jpeg"] },
-      { id: "beef-tenderloin", name: "Beef Tenderloin", category: "beef", price: "$160/catty", vary: false, images: ["https://static.wixstatic.com/media/72b74a_2d52d7ee69ab4960838b995cc1ea5cd5~mv2.jpeg"] },
+      { id: "beef-keema-fat", name: "Beef Keema with Fat", category: "beef", price: "$115/catty", vary: false, images: ["TODO_WIX_MEDIA_URL"] },
+      { id: "beef-tenderloin", name: "Beef Tenderloin", category: "beef", price: "$160/catty", vary: false, images: ["TODO_WIX_MEDIA_URL"] },
       { id: "beef-marbled", name: "Beef Marbled Steak", category: "beef", price: "$180/catty", vary: true, images: ["TODO_WIX_MEDIA_URL_1", "TODO_WIX_MEDIA_URL_2"] },
-      { id: "beef-fillet", name: "Filet Mignon Steak", category: "beef", price: "$180/catty", vary: true, images: ["https://static.wixstatic.com/media/72b74a4ad0dbf751ea40f4b041190d38eb2f4f~mv2.jpg"] },
-      { id: "beef-london", name: "London Broil", category: "beef", price: "$150/catty", vary: true, images: ["https://static.wixstatic.com/media/72b74a_1928de0ff47a4d4ba3872df8c0555612~mv2.jpeg"] },
-      { id: "beef-chuck", name: "Chuck Steak", category: "beef", price: "$150/catty", vary: true, images: ["https://static.wixstatic.com/media/72b74acac706fd442342efb2ba4ca78e4ce11a~mv2.jpeg"] },
-      { id: "beef-soup-bones", name: "Beef Soup Bones (Leg)", category: "beef", price: "$30/~900g", vary: true, images: ["https://static.wixstatic.com/media/72b74a_8bf422f0ffe34f3c8f3e54c1b55b2370~mv2.jpeg"] },
-      { id: "beef-kidney", name: "Beef Kidney", category: "beef", price: "$250/1.71kg", vary: true, images: ["https://static.wixstatic.com/media/72b74a_b5eb94fb8e1d41b5a6d9736da90b80c1~mv2.jpeg"] },
+      { id: "beef-fillet", name: "Filet Mignon Steak", category: "beef", price: "$180/catty", vary: true, images: ["TODO_WIX_MEDIA_URL"] },
+      { id: "beef-london", name: "London Broil", category: "beef", price: "$150/catty", vary: true, images: ["TODO_WIX_MEDIA_URL"] },
+      { id: "beef-chuck", name: "Chuck Steak", category: "beef", price: "$150/catty", vary: true, images: ["TODO_WIX_MEDIA_URL"] },
+      { id: "beef-soup-bones", name: "Beef Soup Bones (Leg)", category: "beef", price: "$30/~900g", vary: true, images: ["TODO_WIX_MEDIA_URL"] },
+      { id: "beef-kidney", name: "Beef Kidney", category: "beef", price: "$250/1.71kg", vary: true, images: ["TODO_WIX_MEDIA_URL"] },
       { id: "beef-tail", name: "Beef Tail", category: "beef", price: "$500/1.85kg", vary: true, images: ["TODO_WIX_MEDIA_URL"] },
-      { id: "beef-mince", name: "Beef Minced", category: "beef", price: "$120/catty", vary: false, images: ["https://static.wixstatic.com/media/72b74a_523ac443b5f744a0a60f1bf9627f3cf3~mv2.jpeg"] },
+      { id: "beef-mince", name: "Beef Minced", category: "beef", price: "$120/catty", vary: false, images: ["TODO_WIX_MEDIA_URL"] },
       { id: "mutton-neck", name: "Mutton Neck", category: "mutton", price: "$150/catty", vary: false, images: ["TODO_WIX_MEDIA_URL"] },
       { id: "mutton-back", name: "Mutton Back", category: "mutton", price: "$150/catty", vary: false, images: ["TODO_WIX_MEDIA_URL"] },
-      { id: "mutton-chops", name: "Mutton Chops", category: "mutton", price: "$160/catty", vary: false, images: ["https://static.wixstatic.com/media/72b74a_4812419ae0f64fa28a919626429f914f~mv2.jpeg"] },
-      { id: "mutton-shoulder", name: "Mutton Shoulder", category: "mutton", price: "$150/catty", vary: false, images: ["https://static.wixstatic.com/media/72b74a_d50e4bec83ac4e8ebf5833826530cce8~mv2.jpeg"] },
+      { id: "mutton-chops", name: "Mutton Chops", category: "mutton", price: "$160/catty", vary: false, images: ["TODO_WIX_MEDIA_URL"] },
+      { id: "mutton-shoulder", name: "Mutton Shoulder", category: "mutton", price: "$150/catty", vary: false, images: ["TODO_WIX_MEDIA_URL"] },
       { id: "mutton-raan", name: "Mutton Raan (Leg)", category: "mutton", price: "$150/catty", vary: true, images: ["TODO_WIX_MEDIA_URL"] },
       { id: "mutton-mixed", name: "Mutton Mixed Cuts", category: "mutton", price: "$140/catty", vary: false, images: ["TODO_WIX_MEDIA_URL"] },
       { id: "mutton-whole", name: "Whole Mutton (4 Pieces)", category: "mutton", price: "$130/catty", vary: true, images: ["TODO_WIX_MEDIA_URL"] }
@@ -99,20 +122,22 @@
     let cart = {};
 
     function resolveSrc(url) {
-      return (!url || url.startsWith("TODO_")) ? PLACEHOLDER_IMG : url;
+      return (!url || url.startsWith("TODO_") || !url.startsWith("https://")) ? PLACEHOLDER_IMG : url;
     }
 
     function renderProducts(items) {
       const grid = document.getElementById('product-grid');
       grid.innerHTML = items.map(p => {
         const idx = slideIndex[p.id] || 0;
-        const src = resolveSrc(p.images[idx % p.images.length]);
+        const rawUrl = p.images[idx % p.images.length];
+        const src = resolveSrc(rawUrl);
+        const isPending = src === PLACEHOLDER_IMG;
         const hasSlides = p.images.length > 1;
 
         return `
           <div class="bg-white rounded-xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-md transition duration-200 flex flex-col">
             <div class="relative bg-white aspect-square flex items-center justify-center p-4">
-              <img src="${src}" alt="${p.name}" onerror="this.src='${PLACEHOLDER_IMG}'" class="max-h-full max-w-full object-contain">
+              <img src="${src}" alt="${p.name}" onerror="this.onerror=null;this.src='${PLACEHOLDER_IMG}';" class="max-h-full max-w-full object-contain">
               <span class="absolute top-3 left-3 bg-emerald-700 text-white text-[10px] font-bold px-2 py-1 rounded-md uppercase tracking-wider">Halal</span>
               ${p.vary ? '<span class="absolute top-3 right-3 bg-amber-100 text-amber-800 text-[10px] font-semibold px-2 py-1 rounded-md">Varies in Weight</span>' : ''}
               ${hasSlides ? `
@@ -127,7 +152,10 @@
             </div>
             <div class="p-4 flex-1 flex flex-col justify-between border-t border-gray-50">
               <div>
-                <span class="text-[10px] font-bold text-emerald-700 uppercase tracking-wider">${p.category}</span>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-[10px] font-bold text-emerald-700 uppercase tracking-wider">${p.category}</span>
+                  ${isPending ? '<span class="text-[10px] font-semibold text-slate-500">Image pending</span>' : ''}
+                </div>
                 <h3 class="font-bold text-gray-900 text-base mt-1 line-clamp-1">${p.name}</h3>
                 <p class="text-emerald-800 font-extrabold text-lg mt-1">${p.price}</p>
               </div>
