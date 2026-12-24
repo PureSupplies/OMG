@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>China Halal Food — Frozen Beef & Mutton Catalog</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            halal: {
+              50: '#f0fdf4',
+              100: '#dcfce7',
+              600: '#16a34a',
+              700: '#15803d',
+              800: '#166534',
+              900: '#14532d',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Subtle iframe-friendly scrollbars and clean product image framing */
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .product-frame {
+      background-color: #ffffff;
+      aspect-ratio: 1 / 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .product-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      transition: transform 0.25s ease;
+    }
+    .group:hover .product-frame img {
+      transform: scale(1.03);
+    }
+    .drawer-backdrop {
+      background: rgba(15, 23, 42, 0.48);
+      backdrop-filter: blur(2px);
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased">
+  <!-- Top Header / Brand Bar -->
+  <header class="sticky top-0 z-30 border-b border-slate-200/90 bg-white/95 backdrop-blur">
+    <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3.5 sm:px-6 lg:px-8">
+      <div class="flex items-center gap-3">
+        <!-- Inline SVG Halal Seal Badge -->
+        <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-halal-700 text-white shadow-sm" aria-label="China Halal Food Seal">
+          <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="9.5" />
+            <path d="M8.5 13.5c1.5 1.5 5.5 1.5 7 0" stroke-linecap="round" />
+            <path d="M12 7v6.5" stroke-linecap="round" />
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-lg font-bold tracking-tight text-slate-900 sm:text-xl">China Halal Food</h1>
+            <span class="rounded-full bg-halal-100 px-2.5 py-0.5 text-xs font-semibold text-halal-800">
+              Halal Certified
+            </span>
+          </div>
+          <p class="text-xs text-slate-500 sm:text-sm">
+            Vacuum-packed frozen beef, mutton &amp; offal cuts • Placeholder pricing for Wix preview
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <a href="#cold-chain" class="hidden rounded-xl border border-slate-200 px-3.5 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50 sm:inline-flex">
+          Storage Guide
+        </a>
+        <button
+          id="openDrawerBtn"
+          type="button"
+          class="inline-flex items-center gap-2 rounded-xl bg-halal-700 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-halal-800 focus:outline-none focus:ring-2 focus:ring-halal-600 focus:ring-offset-2"
+        >
+          <span>Inquiry List</span>
+          <span id="drawerCountBadge" class="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-white/20 px-1.5 text-xs font-bold">
+            0
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+    <!-- Notice Banner -->
+    <div class="mb-6 flex flex-col gap-2 rounded-2xl border border-amber-200 bg-amber-50/90 p-4 text-sm text-amber-950 sm:flex-row sm:items-center sm:justify-between">
+      <div>
+        <span class="font-semibold">Wix Embed &amp; Pricing Note:</span>
+        Prices shown are editable placeholders (<span class="font-mono text-xs">USD</span>). Replace each item's <span class="font-mono text-xs">imageUrl</span> inside the script after uploading your white-background JPEGs to Wix Media.
+      </div>
+      <button id="openModalQuickBtn" type="button" class="shrink-0 rounded-xl bg-amber-900 px-3.5 py-1.5 text-xs font-semibold text-white transition hover:bg-amber-800">
+        Wholesale Inquiry
+      </button>
+    </div>
+
+    <!-- Filter Tabs & Live Search -->
+    <section class="mb-6 flex flex-col gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm md:flex-row md:items-center md:justify-between">
+      <div id="categoryTabs" class="flex flex-wrap gap-2" role="tablist" aria-label="Product categories">
+        <button data-category="All" class="tab-btn rounded-xl bg-slate-900 px-4 py-2 text-sm font-semibold text-white transition" role="tab" aria-selected="true">
+          All Cuts <span id="count-All" class="ml-1 text-xs opacity-80"></span>
+        </button>
+        <button data-category="Beef Cuts" class="tab-btn rounded-xl bg-slate-100 px-4 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-200" role="tab" aria-selected="false">
+          Beef Cuts <span id="count-Beef Cuts" class="ml-1 text-xs opacity-75"></span>
+        </button>
+        <button data-category="Mutton Cuts" class="tab-btn rounded-xl bg-slate-100 px-4 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-200" role="tab" aria-selected="false">
+          Mutton Cuts <span id="count-Mutton Cuts" class="ml-1 text-xs opacity-75"></span>
+        </button>
+        <button data-category="Offal & Organ" class="tab-btn rounded-xl bg-slate-100 px-4 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-200" role="tab" aria-selected="false">
+          Offal &amp; Organ <span id="count-Offal & Organ" class="ml-1 text-xs opacity-75"></span>
+        </button>
+      </div>
+
+      <div class="relative w-full md:w-80">
+        <input
+          id="searchInput"
+          type="search"
+          placeholder="Search cut, SKU, or weight (e.g. 600g, Strip)..."
+          class="w-full rounded-xl border border-slate-300 bg-slate-50 py-2.5 pl-10 pr-4 text-sm text-slate-900 placeholder-slate-400 transition focus:border-halal-600 focus:bg-white focus:outline-none focus:ring-2 focus:ring-halal-600/20"
+        />
+        <svg class="pointer-events-none absolute left-3 top-3 h-4 w-4 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="7" />
+          <path d="m20 20-3.5-3.5" stroke-linecap="round" />
+        </svg>
+      </div>
+    </section>
+
+    <!-- Product Grid -->
+    <section aria-label="Product catalog">
+      <div id="productGrid" class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"></div>
+      <div id="emptyState" class="hidden rounded-2xl border border-dashed border-slate-300 bg-white p-12 text-center">
+        <p class="text-base font-semibold text-slate-800">No matching cuts found</p>
+        <p class="mt-1 text-sm text-slate-500">Try clearing your search or switching to "All Cuts".</p>
+        <button id="resetFiltersBtn" type="button" class="mt-4 rounded-xl bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-800">
+          Reset Filters
+        </button>
+      </div>
+    </section>
+
+    <!-- Cold-Chain & Storage Guide -->
+    <section id="cold-chain" class="mt-12 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+      <div class="mb-5 flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-halal-700">Food Safety &amp; Handling</span>
+          <h2 class="text-xl font-bold text-slate-900 sm:text-2xl">Cold-Chain &amp; Storage Guide</h2>
+        </div>
+        <p class="text-xs text-slate-500">Vacuum-sealed • Approximate catch weights may vary slightly</p>
+      </div>
+
+      <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
+        <div class="rounded-xl border border-slate-200 bg-slate-50 p-4">
+          <p class="text-sm font-bold text-slate-900">1. Deep Freeze (-18°C or below)</p>
+          <p class="mt-1.5 text-sm leading-relaxed text-slate-600">
+            Keep vacuum-packed cuts continuously frozen until ready to cook. Do not refreeze once fully thawed.
+          </p>
+        </div>
+        <div class="rounded-xl border border-slate-200 bg-slate-50 p-4">
+          <p class="text-sm font-bold text-slate-900">2. Safe Thawing (0°C to 4°C)</p>
+          <p class="mt-1.5 text-sm leading-relaxed text-slate-600">
+            Transfer sealed packs to the refrigerator 12–24 hours before preparation. For faster thawing, submerge in cold water while sealed.
+          </p>
+        </div>
+        <div class="rounded-xl border border-slate-200 bg-slate-50 p-4">
+          <p class="text-sm font-bold text-slate-900">3. Wash Before Use &amp; Cook Thoroughly</p>
+          <p class="mt-1.5 text-sm leading-relaxed text-slate-600">
+            As printed on the pack labels, rinse thoroughly under clean water after opening, pat dry, and cook to safe internal temperatures.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Slide-Over Inquiry / Order List Drawer -->
+  <div id="drawerOverlay" class="drawer-backdrop fixed inset-0 z-40 hidden" aria-hidden="true"></div>
+  <aside
+    id="inquiryDrawer"
+    class="fixed right-0 top-0 z-50 flex h-full w-full max-w-md translate-x-full flex-col bg-white shadow-2xl transition-transform duration-300"
+    aria-label="Inquiry List Drawer"
+  >
+    <div class="flex items-center justify-between border-b border-slate-200 px-5 py-4">
+      <div>
+        <h2 class="text-base font-bold text-slate-900">Inquiry / Order List</h2>
+        <p class="text-xs text-slate-500">No online payment processed • Send list for quote</p>
+      </div>
+      <button id="closeDrawerBtn" type="button" class="rounded-lg p-2 text-slate-500 hover:bg-slate-100 hover:text-slate-800" aria-label="Close drawer">
+        ✕
+      </button>
+    </div>
+
+    <div id="drawerItems" class="flex-1 space-y-3 overflow-y-auto p-5"></div>
+
+    <div class="border-t border-slate-200 bg-slate-50 p-5">
+      <div class="mb-3 flex items-center justify-between text-sm">
+        <span class="font-medium text-slate-600">Estimated Placeholder Subtotal</span>
+        <span id="drawerSubtotal" class="text-base font-bold text-slate-900">$0.00</span>
+      </div>
+      <div class="flex gap-2">
+        <button id="clearListBtn" type="button" class="rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-100">
+          Clear
+        </button>
+        <button id="proceedInquiryBtn" type="button" class="flex-1 rounded-xl bg-halal-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-halal-800 disabled:cursor-not-allowed disabled:opacity-50">
+          Request Quote / Order
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Wholesale / Order Inquiry Modal -->
+  <div id="inquiryModal" class="drawer-backdrop fixed inset-0 z-50 hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="w-full max-w-lg rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <h2 id="modalTitle" class="text-lg font-bold text-slate-900">Wholesale &amp; Order Inquiry</h2>
+          <p class="mt-0.5 text-xs text-slate-500">Review your selected cuts and copy or export a summary for WhatsApp, email, or Wix CRM.</p>
+        </div>
+        <button id="closeModalBtn" type="button" class="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100">✕</button>
+      </div>
+
+      <form id="inquiryForm" class="mt-4 space-y-3.5">
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700">Name / Business</label>
+            <input id="buyerName" type="text" required placeholder="e.g. Al-Noor Market" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-halal-600 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700">Email or Phone / WhatsApp</label>
+            <input id="buyerContact" type="text" required placeholder="orders@example.com" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-halal-600 focus:outline-none" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-700">Delivery / Cold-Chain Notes</label>
+          <textarea id="buyerNotes" rows="4" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-mono text-slate-800 focus:border-halal-600 focus:outline-none"></textarea>
+        </div>
+
+        <div id="modalFeedback" class="hidden rounded-xl border border-halal-200 bg-halal-50 px-3.5 py-2.5 text-xs font-medium text-halal-900"></div>
+
+        <div class="flex flex-wrap items-center justify-end gap-2 pt-2">
+          <button id="copySummaryBtn" type="button" class="rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-100">
+            Copy Summary
+          </button>
+          <button type="submit" class="rounded-xl bg-halal-700 px-4 py-2 text-sm font-semibold text-white hover:bg-halal-800">
+            Prepare Inquiry
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * EDITABLE CATALOG DATA
+     * After uploading your white-background product JPEGs to Wix Media:
+     * 1. Replace `imageUrl` with each file's Wix static media URL (e.g. https://static.wixstatic.com/media/...).
+     * 2. Update `sku` and `pricePlaceholder` (USD) to match your store.
+     */
+    const PRODUCTS = [
+      {
+        id: 'filet-mignon-400g',
+        sku: 'CHF-BF-400',
+        name: 'Filet Mignon Steak Cut',
+        category: 'Beef Cuts',
+        weight: '400g',
+        pricePlaceholder: 18.00,
+        note: 'Vacuum-packed • Frozen • Wash before use',
+        imageUrl: 'https://placehold.co/800x800/ffffff/14532d?text=Filet+Mignon+400g'
+      },
+      {
+        id: 'chuck-steak-619g',
+        sku: 'CHF-BF-619',
+        name: 'Chuck Steak',
+        category: 'Beef Cuts',
+        weight: 'Approx. 619g',
+        pricePlaceholder: 14.50,
+        note: 'Catch weight • Frozen • Wash before use',
+        imageUrl: 'https://placehold.co/800x800/ffffff/14532d?text=Chuck+Steak+619g'
+      },
+      {
+        id: 'beef-tenderloin-600g',
+        sku: 'CHF-BF-T600',
+        name: 'Beef Tenderloin',
+        category: 'Beef Cuts',
+        weight: 'Approx. 600g',
+        pricePlaceholder: 24.00,
+        note: 'Sliced/packed • Frozen • Wash before use',
+        imageUrl: 'https://placehold.co/800x800/ffffff/14532d?text=Beef+Tenderloin+600g'
+      },
+      {
+        id: 'ny-strip-300g',
+        sku: 'CHF-BF-NY300',
+        name: 'New York Strip',
+        category: 'Beef Cuts',
+        weight: 'Approx. 300g',
+        pricePlaceholder: 13.00,
+        note: 'Verify cut label on pack • Wash before use',
+        imageUrl: 'https://placehold.co/800x800/ffffff/14532d?text=New+York+Strip+300g'
+      },
+      {
+        id: 'beef-minced-600g',
+        sku: 'CHF-BF-M600',
+        name: 'Beef Minced',
+        category: 'Beef Cuts',
+        weight: '600g',
+        pricePlaceholder: 10.50,
+        note: 'Vacuum-packed • Frozen • Wash before use',
+        imageUrl: 'https://placehold.co/800x800/ffffff/14532d?text=Beef+Minced+600g'
+      },
+      {
+        id: 'beef-tenderloin-keema-600g',
+        sku: 'CHF-BF-K600',
+        name: 'Beef Tenderloin Keema',
+        category: 'Beef Cuts',
+        weight: 'Approx. 600g',
+        pricePlaceholder: 12.50,
+        note: 'Coarse grind • Frozen • Wash before use',
+        imageUrl: 'https://placehold.co/800x800/ffffff/14532d?text=Tenderloin+Keema+600g'
+      },
+      {
+        id: 'beef-with-bone-600g',
+        sku: 'CHF-BF-B600',
+        name: 'Beef with Bone',
+        category: 'Beef Cuts',
+        weight: '600g',
+        pricePlaceholder: 9.50,
+        note: 'Stew & broth cut • Frozen • Wash before use',
+        imageUrl: 'https://placehold.co/800x800/ffffff/14532d?text=Beef+with+Bone+600g'
+      },
+      {
+        id: 'mutton-chop-600g',
+        sku: 'CHF-MT-C600',
+        name: 'Mutton Chop',
+        category: 'Mutton Cuts',
+        weight: '600g',
+        pricePlaceholder: 13.50,
+        note: 'Bone-in chops • Frozen • Wash before use',
+        imageUrl: 'https://placehold.co/800x800/ffffff/14532d?text=Mutton+Chop+600g'
+      },
+      {
+        id: 'mutton-shoulder-600g',
+        sku: 'CHF-MT-S600',
+        name: 'Mutton Shoulder',
+        category: 'Mutton Cuts',
+        weight: '600g',
+        pricePlaceholder: 11.50,
+        note: 'Roast & curry cut • Frozen • Wash before use',
+        imageUrl: 'https://placehold.co/800x800/ffffff/14532d?text=Mutton+Shoulder+600g'
+      },
+      {
+        id: 'mix-mutton-600g',
+        sku: 'CHF-MT-X600',
+        name: 'Mix Mutton',
+        category: 'Mutton Cuts',
+        weight: '600g',
+        pricePlaceholder: 10.00,
+        note: 'Assorted cuts • Frozen • Wash before use',
+        imageUrl: 'https://placehold.co/800x800/ffffff/14532d?text=Mix+Mutton+600g'
+      },
+      {
+        id: 'mutton-neck-600g',
+        sku: 'CHF-MT-N600',
+        name: 'Mutton Neck',
+        category: 'Mutton Cuts',
+        weight: '600g',
+        pricePlaceholder: 9.00,
+        note: 'Slow-braise cut • Frozen • Wash before use',
+        imageUrl: 'https://placehold.co/800x800/ffffff/14532d?text=Mutton+Neck+600g'
+      },
+      {
+        id: 'mutton-raan-600g',
+        sku: 'CHF-MT-R600',
+        name: 'Mutton Raan',
+        category: 'Mutton Cuts',
+        weight: '600g',
+        pricePlaceholder: 14.00,
+        note: 'Leg portion • Frozen • Wash before use',
+        imageUrl: 'https://placehold.co/800x800/ffffff/14532d?text=Mutton+Raan+600g'
+      },
+      {
+        id: 'mutton-hlk',
+        sku: 'CHF-OF-HLK',
+        name: 'Mutton Heart/Liver/Kidney',
+        category: 'Offal & Organ',
+        weight: 'Catch Weight',
+        pricePlaceholder: 8.50,
+        note: 'Combo organ pack • Frozen • Wash before use',
+        imageUrl: 'https://placehold.co/800x800/ffffff/14532d?text=Mutton+HLK'
+      },
+      {
+        id: 'beef-kidney-1170g',
+        sku: 'CHF-OF-BK117',
+        name: 'Beef Kidney',
+        category: 'Offal & Organ',
+        weight: 'Approx. 1.17 kg',
+        pricePlaceholder: 11.00,
+        note: 'Verify label (1.17/g typo on PDF) • Wash before use',
+        imageUrl: 'https://placehold.co/800x800/ffffff/14532d?text=Beef+Kidney+1.17kg'
+      }
+    ];
+
+    // Application state
+    let activeCategory = 'All';
+    let searchQuery = '';
+    const inquiryList = new Map(); // id -> { product, qty }
+
+    // DOM references
+    const productGrid = document.getElementById('productGrid');
+    const emptyState = document.getElementById('emptyState');
+    const searchInput = document.getElementById('searchInput');
+    const categoryTabs = document.getElementById('categoryTabs');
+    const drawerOverlay = document.getElementById('drawerOverlay');
+    const inquiryDrawer = document.getElementById('inquiryDrawer');
+    const drawerItems = document.getElementById('drawerItems');
+    const drawerSubtotal = document.getElementById('drawerSubtotal');
+    const drawerCountBadge = document.getElementById('drawerCountBadge');
+    const proceedInquiryBtn = document.getElementById('proceedInquiryBtn');
+    const inquiryModal = document.getElementById('inquiryModal');
+    const inquiryForm = document.getElementById('inquiryForm');
+    const buyerNotes = document.getElementById('buyerNotes');
+    const modalFeedback = document.getElementById('modalFeedback');
+
+    function formatUSD(value) {
+      return `$${Number(value).toFixed(2)}`;
+    }
+
+    function updateCategoryCounts() {
+      const categories = ['All', 'Beef Cuts', 'Mutton Cuts', 'Offal & Organ'];
+      categories.forEach((cat) => {
+        const el = document.getElementById(`count-${cat}`);
+        if (!el) return;
+        const count = cat === 'All'
+          ? PRODUCTS.length
+          : PRODUCTS.filter((p) => p.category === cat).length;
+        el.textContent = `(${count})`;
+      });
+    }
+
+    function renderProducts() {
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = PRODUCTS.filter((item) => {
+        const matchesCat = activeCategory === 'All' || item.category === activeCategory;
+        const matchesSearch = !q ||
+          item.name.toLowerCase().includes(q) ||
+          item.sku.toLowerCase().includes(q) ||
+          item.weight.toLowerCase().includes(q) ||
+          item.category.toLowerCase().includes(q);
+        return matchesCat && matchesSearch;
+      });
+
+      if (filtered.length === 0) {
+        productGrid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      productGrid.innerHTML = filtered.map((item) => `
+        <article class="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:border-halal-600/50 hover:shadow-md">
+          <div class="product-frame relative border-b border-slate-100 p-3">
+            <img
+              src="${item.imageUrl}"
+              alt="${item.name} (${item.weight})"
+              loading="lazy"
+              onerror="this.onerror=null;this.src='https://placehold.co/800x800/ffffff/14532d?text=Halal+Cut';"
+            />
+            <span class="absolute left-3 top-3 rounded-full bg-halal-700/95 px-2.5 py-0.5 text-[11px] font-semibold text-white">
+              Halal
+            </span>
+            <span class="absolute right-3 top-3 rounded-full bg-slate-900/80 px-2.5 py-0.5 text-[11px] font-medium text-white">
+              ${item.weight}
+            </span>
+          </div>
+
+          <div class="flex flex-1 flex-col justify-between p-4">
+            <div>
+              <div class="flex items-center justify-between gap-2 text-[11px] font-medium text-slate-400">
+                <span>${item.category}</span>
+                <span class="font-mono">${item.sku}</span>
+              </div>
+              <h3 class="mt-1 text-base font-bold text-slate-900">${item.name}</h3>
+              <p class="mt-1 text-xs text-slate-500">${item.note}</p>
+            </div>
+
+            <div class="mt-4 border-t border-slate-100 pt-3">
+              <div class="mb-3 flex items-baseline justify-between">
+                <span class="text-lg font-extrabold text-slate-900">${formatUSD(item.pricePlaceholder)}</span>
+                <span class="rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-slate-500">
+                  Placeholder
+                </span>
+              </div>
+              <button
+                type="button"
+                data-add-id="${item.id}"
+                class="w-full rounded-xl bg-slate-900 px-3.5 py-2.5 text-sm font-semibold text-white transition hover:bg-halal-700 active:scale-[0.99]"
+              >
+                Add to Inquiry List
+              </button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function renderDrawer() {
+      let totalQty = 0;
+      let subtotal = 0;
+      const entries = Array.from(inquiryList.values());
+
+      entries.forEach(({ product, qty }) => {
+        totalQty += qty;
+        subtotal += product.pricePlaceholder * qty;
+      });
+
+      drawerCountBadge.textContent = totalQty;
+      drawerSubtotal.textContent = formatUSD(subtotal);
+      proceedInquiryBtn.disabled = entries.length === 0;
+
+      if (entries.length === 0) {
+        drawerItems.innerHTML = `
+          <div class="rounded-xl border border-dashed border-slate-300 p-8 text-center">
+            <p class="text-sm font-semibold text-slate-700">Your inquiry list is empty</p>
+            <p class="mt-1 text-xs text-slate-500">Add cuts from the catalog to build a wholesale or order quote request.</p>
+          </div>
+        `;
+        return;
+      }
+
+      drawerItems.innerHTML = entries.map(({ product, qty }) => `
+        <div class="flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white p-3">
+          <div class="min-w-0 flex-1">
+            <p class="truncate text-sm font-bold text-slate-900">${product.name}</p>
+            <p class="text-xs text-slate-500">${product.weight} • ${formatUSD(product.pricePlaceholder)} each</p>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button data-qty-id="${product.id}" data-delta="-1" type="button" class="h-7 w-7 rounded-lg border border-slate-300 text-sm font-bold text-slate-700 hover:bg-slate-100">−</button>
+            <span class="w-6 text-center text-sm font-semibold">${qty}</span>
+            <button data-qty-id="${product.id}" data-delta="1" type="button" class="h-7 w-7 rounded-lg border border-slate-300 text-sm font-bold text-slate-700 hover:bg-slate-100">+</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openDrawer() {
+      drawerOverlay.classList.remove('hidden');
+      inquiryDrawer.classList.remove('translate-x-full');
+    }
+
+    function closeDrawer() {
+      inquiryDrawer.classList.add('translate-x-full');
+      setTimeout(() => drawerOverlay.classList.add('hidden'), 250);
+    }
+
+    function buildInquirySummary() {
+      const entries = Array.from(inquiryList.values());
+      if (entries.length === 0) {
+        return 'Wholesale / Frozen Halal Meat Inquiry (no specific items selected yet).';
+      }
+      const lines = entries.map(({ product, qty }) =>
+        `- ${qty}x ${product.name} (${product.sku}, ${product.weight}) @ ${formatUSD(product.pricePlaceholder)} placeholder`
+      );
+      const total = entries.reduce((sum, { product, qty }) => sum + product.pricePlaceholder * qty, 0);
+      return `Selected Cuts:\n${lines.join('\n')}\n\nPlaceholder Subtotal: ${formatUSD(total)}`;
+    }
+
+    function openModal() {
+      modalFeedback.classList.add('hidden');
+      buyerNotes.value = buildInquirySummary();
+      inquiryModal.classList.remove('hidden');
+      inquiryModal.classList.add('flex');
+    }
+
+    function closeModal() {
+      inquiryModal.classList.add('hidden');
+      inquiryModal.classList.remove('flex');
+    }
+
+    // Event listeners
+    categoryTabs.addEventListener('click', (e) => {
+      const btn = e.target.closest('.tab-btn');
+      if (!btn) return;
+      activeCategory = btn.dataset.category;
+      document.querySelectorAll('.tab-btn').forEach((el) => {
+        const isActive = el.dataset.category === activeCategory;
+        el.setAttribute('aria-selected', String(isActive));
+        el.className = isActive
+          ? 'tab-btn rounded-xl bg-slate-900 px-4 py-2 text-sm font-semibold text-white transition'
+          : 'tab-btn rounded-xl bg-slate-100 px-4 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-200';
+      });
+      renderProducts();
+    });
+
+    searchInput.addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      renderProducts();
+    });
+
+    document.getElementById('resetFiltersBtn').addEventListener('click', () => {
+      activeCategory = 'All';
+      searchQuery = '';
+      searchInput.value = '';
+      categoryTabs.querySelector('[data-category="All"]').click();
+    });
+
+    productGrid.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-add-id]');
+      if (!btn) return;
+      const product = PRODUCTS.find((p) => p.id === btn.dataset.addId);
+      if (!product) return;
+
+      const existing = inquiryList.get(product.id);
+      inquiryList.set(product.id, { product, qty: existing ? existing.qty + 1 : 1 });
+      renderDrawer();
+      openDrawer();
+    });
+
+    drawerItems.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-qty-id]');
+      if (!btn) return;
+      const id = btn.dataset.qtyId;
+      const delta = Number(btn.dataset.delta);
+      const current = inquiryList.get(id);
+      if (!current) return;
+
+      const nextQty = current.qty + delta;
+      if (nextQty <= 0) {
+        inquiryList.delete(id);
+      } else {
+        inquiryList.set(id, { ...current, qty: nextQty });
+      }
+      renderDrawer();
+    });
+
+    document.getElementById('clearListBtn').addEventListener('click', () => {
+      inquiryList.clear();
+      renderDrawer();
+    });
+
+    document.getElementById('openDrawerBtn').addEventListener('click', openDrawer);
+    document.getElementById('closeDrawerBtn').addEventListener('click', closeDrawer);
+    drawerOverlay.addEventListener('click', closeDrawer);
+
+    document.getElementById('proceedInquiryBtn').addEventListener('click', () => {
+      closeDrawer();
+      openModal();
+    });
+    document.getElementById('openModalQuickBtn').addEventListener('click', openModal);
+    document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+
+    document.getElementById('copySummaryBtn').addEventListener('click', () => {
+      const temp = document.createElement('textarea');
+      temp.value = `Buyer: ${document.getElementById('buyerName').value || '(not entered)'}\nContact: ${document.getElementById('buyerContact').value || '(not entered)'}\n\n${buyerNotes.value}`;
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand('copy');
+        modalFeedback.textContent = 'Summary copied to clipboard. Paste it into WhatsApp, email, or Wix Inbox.';
+      } catch (err) {
+        modalFeedback.textContent = 'Select and copy the text box above manually.';
+      }
+      document.body.removeChild(temp);
+      modalFeedback.classList.remove('hidden');
+    });
+
+    inquiryForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      modalFeedback.textContent = 'Inquiry draft prepared! Use "Copy Summary" above to send it via your preferred channel (no payment was processed).';
+      modalFeedback.classList.remove('hidden');
+    });
+
+    // Initial render
+    updateCategoryCounts();
+    renderProducts();
+    renderDrawer();
+  </script>
+</body>
+</html>
